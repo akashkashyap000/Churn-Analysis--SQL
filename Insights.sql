@@ -1,7 +1,4 @@
--- ============================================================
 -- CUSTOMER CHURN ANALYSIS — SQL INSIGHTS SUMMARY
--- ============================================================
-
 -- DATASET OVERVIEW
 -- Total customers: 7,032
 -- Churned customers: 1,869
@@ -43,7 +40,3 @@
 -- 3. Create special retention offers for high-paying customers
 -- 4. Investigate fiber optic pricing and service quality
 -- 5. Design senior citizen specific retention programs
-
--- ============================================================
--- ANALYSIS COMPLETE
--- ============================================================
