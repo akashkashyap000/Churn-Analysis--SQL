@@ -1,13 +1,9 @@
--- ============================================================
 -- CUSTOMER CHURN ANALYSIS — SQL PROJECT
 -- Dataset: Telco Customer Churn (7,032 customers)
 -- Database: PostgreSQL
--- ============================================================
-
--- ============================================================
 -- STEP 1: CREATE TABLE
 -- Define structure for telco churn dataset
--- ============================================================
+
 CREATE TABLE telco_churn (
     customerID VARCHAR(20),
     gender VARCHAR(10),
@@ -32,10 +28,9 @@ CREATE TABLE telco_churn (
     Churn VARCHAR(5)
 );
 
--- ============================================================
 -- STEP 2: IMPORT DATA
 -- Import cleaned CSV file into the table
--- ============================================================
+
 COPY telco_churn
 FROM 'D:/telco_churn_cleaned.csv'
 DELIMITER ','
