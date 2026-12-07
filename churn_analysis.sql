@@ -39,11 +39,10 @@ CSV HEADER;
 -- Verify data loaded correctly
 SELECT * FROM telco_churn LIMIT 5;
 
--- ============================================================
+
 -- QUERY 1: OVERALL CHURN RATE
 -- Calculate total customers who churned vs retained
 -- Using window function to calculate percentage
--- ============================================================
 SELECT 
     Churn,
     COUNT(*) as total_customers,
@@ -52,11 +51,10 @@ FROM telco_churn
 GROUP BY Churn;
 -- Finding: 26.58% customers churned — 1 in 4 customers leaving
 
--- ============================================================
+
 -- QUERY 2: CONTRACT TYPE VS CHURN
 -- Analyze churn rate based on contract type
 -- PARTITION BY divides data by each contract type
--- ============================================================
 SELECT 
     Contract,
     Churn,
@@ -67,11 +65,10 @@ GROUP BY Contract, Churn
 ORDER BY Contract, Churn;
 -- Finding: Month-to-month customers churn 42.71% — highest among all contract types
 
--- ============================================================
+
 -- QUERY 3: TENURE GROUPS VS CHURN
 -- Group customers by tenure and analyze churn rate
 -- CASE WHEN works like if-else to create tenure buckets
--- ============================================================
 SELECT
     CASE 
         WHEN tenure < 6  THEN '0-6 months'
@@ -87,11 +84,10 @@ GROUP BY tenure_group
 ORDER BY churn_rate DESC;
 -- Finding: Customers with tenure 0-6 months have highest churn rate of 54.71%
 
--- ============================================================
+
 -- QUERY 4: MONTHLY CHARGES VS CHURN
 -- Compare average monthly charges of churned vs retained customers
 -- ::numeric cast required for ROUND function in PostgreSQL
--- ============================================================
 SELECT 
     Churn,
     ROUND(AVG(MonthlyCharges::numeric), 2) as avg_monthly_charges,
@@ -102,10 +98,9 @@ GROUP BY Churn;
 -- Finding: Churned customers paid higher avg monthly charges ($74.44)
 -- High paying customers are at greater churn risk
 
--- ============================================================
+
 -- QUERY 5: REVENUE LOSS CALCULATION
 -- Calculate total monthly and yearly revenue lost due to churn
--- ============================================================
 SELECT 
     ROUND(SUM(MonthlyCharges::numeric), 2) as monthly_revenue_loss,
     ROUND(SUM(MonthlyCharges::numeric) * 12, 2) as yearly_revenue_loss
@@ -113,11 +108,10 @@ FROM telco_churn
 WHERE Churn = 'Yes';
 -- Finding: Monthly loss $139,130.85 | Yearly loss $1,669,570.20
 
--- ============================================================
+
 -- QUERY 6: INTERNET SERVICE VS CHURN
 -- Analyze churn rate by internet service type
 -- PARTITION BY InternetService calculates percentage within each service type
--- ============================================================
 SELECT 
     InternetService,
     Churn,
@@ -128,11 +122,10 @@ GROUP BY InternetService, Churn
 ORDER BY InternetService, Churn;
 -- Finding: Fiber optic customers have highest churn rate of 41.89%
 
--- ============================================================
+
 -- QUERY 7: SENIOR CITIZEN VS CHURN
 -- Compare churn rate between senior and non-senior customers
 -- CASE WHEN converts 0/1 to readable labels
--- ============================================================
 SELECT 
     CASE WHEN SeniorCitizen = 1 THEN 'Senior' 
          ELSE 'Non-Senior' 
@@ -145,9 +138,8 @@ GROUP BY SeniorCitizen
 ORDER BY churn_rate DESC;
 -- Finding: Senior citizens churn at 41.68% vs 23.6% non-senior customers
 
--- ============================================================
+
 -- INSIGHTS SUMMARY
--- ============================================================
 
 -- BUSINESS IMPACT:
 -- Monthly Revenue Loss: $139,130.85
@@ -167,7 +159,3 @@ ORDER BY churn_rate DESC;
 -- 3. Create retention offers for high-paying customers
 -- 4. Investigate fiber optic pricing and service quality
 -- 5. Design senior citizen specific retention programs
-
--- ============================================================
--- ANALYSIS COMPLETE
--- ============================================================
